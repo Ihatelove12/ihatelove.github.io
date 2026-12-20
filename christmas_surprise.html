@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b16">
+<meta name="description" content="Świąteczna niespodzianka od całej klasy dla naszej wyjątkowej wychowawczyni.">
+<title>Christmas.exe — Świąteczna niespodzianka</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--bg:#071b16;--bg2:#0b241d;--green:#164b36;--gold:#e5c27b;--cream:#fff8e9;--muted:#b5c5b8;--red:#7d263a;--line:rgba(229,194,123,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 70% 0%,#163b2b 0,transparent 35%),var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden}body.no-scroll{overflow:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.65}.wrap{width:min(1100px,90%);margin:auto}.mono{font-family:'DM Mono',monospace}.gold{color:var(--gold)}.eyebrow{font:12px 'DM Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600;line-height:1.12}h1{font-size:clamp(2.8rem,8vw,6.8rem);margin:22px 0}h2{font-size:clamp(2.2rem,5vw,4rem);margin:15px 0}p{line-height:1.8;color:var(--muted)}.btn{border:1px solid var(--gold);background:var(--gold);color:#14271c;padding:15px 24px;border-radius:999px;font-weight:700;cursor:pointer;transition:.25s;display:inline-flex;align-items:center;gap:12px}.btn:hover{transform:translateY(-3px);box-shadow:0 10px 35px #e5c27b30}.btn.ghost{background:transparent;color:var(--cream);border-color:#ffffff30}.btn:focus-visible{outline:3px solid white;outline-offset:4px}
+#intro{position:fixed;inset:0;z-index:30;background:radial-gradient(ellipse at center,#16422e,#071b16 68%);display:grid;place-items:center;text-align:center;padding:24px;transition:opacity .8s,visibility .8s}#intro.hide{opacity:0;visibility:hidden}.intro-box{max-width:760px}.intro-tree{font-size:clamp(4rem,12vw,8rem);filter:drop-shadow(0 0 25px #e5c27b50);animation:float 4s ease-in-out infinite}.intro-box h1{font-size:clamp(2.5rem,7vw,5.3rem)}.intro-box p{max-width:550px;margin:0 auto 30px}.intro-tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:8px 14px;font:11px 'DM Mono',monospace;color:var(--gold);margin-bottom:18px}
+header{position:absolute;top:0;width:100%;padding:24px 0;z-index:5}.nav{display:flex;justify-content:space-between;align-items:center;font:12px 'DM Mono',monospace}.brand{color:var(--gold);letter-spacing:.08em}.nav a{color:var(--muted);text-decoration:none}
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:130px 0 90px;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}.hero p{max-width:570px;font-size:1.05rem}.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}.orb{position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid #e5c27b20;right:5%;top:20%;box-shadow:0 0 100px #164b3620 inset}.orb:before,.orb:after{content:"";position:absolute;border:1px solid #e5c27b22;border-radius:50%;inset:40px}.orb:after{inset:90px}.code-art{position:relative;background:#08150fdd;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 25px 80px #0005;transform:rotate(2deg)}.dots{display:flex;gap:7px;margin-bottom:24px}.dots i{width:8px;height:8px;border-radius:50%;background:#7d263a}.dots i:nth-child(2){background:#d6a64c}.dots i:nth-child(3){background:#5a9a69}.code-art pre{font:clamp(10px,1.3vw,13px)/2 'DM Mono',monospace;color:#9eb8a4;white-space:pre-wrap}.code-art .kw{color:#e5c27b}.code-art .str{color:#d98e9d}.code-art .com{color:#547c62}
+section{padding:110px 0;position:relative}.section-head{max-width:700px;margin-bottom:50px}.section-head p{max-width:600px}.terminal{border:1px solid var(--line);background:#06130f;border-radius:18px;overflow:hidden;max-width:780px;margin:auto;box-shadow:0 30px 90px #0003}.term-head{display:flex;justify-content:space-between;padding:15px 20px;border-bottom:1px solid #ffffff12;font:12px 'DM Mono',monospace;color:#9bb2a0}.term-body{padding:30px;font:clamp(12px,2vw,15px)/2 'DM Mono',monospace;min-height:210px;color:#c5d5c7}.term-line{margin:10px 0}.ok{color:#e5c27b}.cursor{display:inline-block;width:8px;height:16px;background:var(--gold);vertical-align:middle;animation:blink 1s steps(2) infinite}
+.code-section{background:linear-gradient(180deg,transparent,#0b241d80,transparent)}.code-window{background:#07140f;border:1px solid #ffffff14;border-radius:18px;overflow:hidden}.code-window .term-head{background:#0d2118}.code-content{padding:28px;overflow-x:auto;font:14px/2 'DM Mono',monospace}.line{display:block;white-space:pre}.ln{display:inline-block;width:32px;color:#46634e;user-select:none}.purple{color:#d2a4e8}.blue{color:#9ac8ef}.yellow{color:#e5c27b}.pink{color:#e99aa9}.green{color:#9ac99c}.code-result{padding:16px 24px;border-top:1px solid #ffffff12;color:var(--gold);font:12px 'DM Mono',monospace}
+.letter{max-width:800px;margin:auto;padding:clamp(25px,6vw,65px);background:linear-gradient(135deg,#fff8e9,#f4e7ca);color:#26372a;border-radius:4px;box-shadow:0 25px 80px #0004;position:relative}.letter:before{content:"✦";position:absolute;right:28px;top:22px;color:#a78343;font-size:22px}.letter .eyebrow{color:#8a6c38}.letter h2{color:#26372a;font-size:clamp(2rem,4vw,3rem)}.letter p{color:#4d5b4b;font-size:1rem}.letter .sign{color:#7d263a;font-family:'Playfair Display',serif;font-size:1.3rem;margin-top:30px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.thanks-card{padding:28px;border:1px solid var(--line);background:linear-gradient(145deg,#102d20,#0a2018);border-radius:16px;min-height:190px;transition:.3s}.thanks-card:hover{transform:translateY(-6px);border-color:#e5c27b70}.card-icon{font:22px 'DM Mono',monospace;color:var(--gold)}.thanks-card p{color:var(--cream);font-size:1.02rem}.thanks-card small{color:#77917d;font:11px 'DM Mono',monospace}
+.tree-area{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.tree{font:clamp(18px,3vw,32px)/1.45 'DM Mono',monospace;text-align:center;color:#8dc49a;text-shadow:0 0 18px #3a9d5a50;white-space:pre;animation:glow 3s ease-in-out infinite}.tree .star{color:var(--gold);text-shadow:0 0 20px #e5c27b}.tree .orn{color:#df8794}.tree-quote{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,3vw,2.7rem);line-height:1.4;color:var(--cream)}.tree-quote small{display:block;font:12px 'DM Mono',monospace;color:var(--gold);margin-top:20px}
+.final{background:radial-gradient(ellipse at center,#17442e,transparent 70%);text-align:center;padding:140px 0}.final h2{max-width:900px;margin:20px auto}.final p{font-size:1.15rem}.final-term{max-width:530px;text-align:left;margin:50px auto 0;background:#06130f;border:1px solid var(--line);border-radius:12px;padding:25px;font:12px/2 'DM Mono',monospace;color:#b6c8b7}.final-term .error{color:#e5c27b}footer{padding:30px 0;border-top:1px solid #ffffff10;color:#6f8976;font:11px 'DM Mono',monospace}.footer-row{display:flex;justify-content:space-between;gap:20px}
+.music{position:fixed;bottom:20px;right:20px;z-index:10;background:#102d20;color:var(--cream);border:1px solid var(--line);border-radius:99px;padding:12px 16px;font:11px 'DM Mono',monospace;cursor:pointer}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes float{50%{transform:translateY(-12px)}}@keyframes blink{50%{opacity:0}}@keyframes glow{50%{text-shadow:0 0 30px #3a9d5a90}}@media(max-width:800px){.hero-grid,.tree-area{grid-template-columns:1fr}.hero{padding-top:150px}.code-art{max-width:540px;margin:15px auto 0}.cards{grid-template-columns:1fr 1fr}.orb{right:-170px}.tree{font-size:22px}}@media(max-width:520px){section{padding:75px 0}.wrap{width:88%}.cards{grid-template-columns:1fr}.hero-actions .btn{width:100%;justify-content:center}.code-content{padding:18px;font-size:11px}.term-body{padding:22px}.footer-row{flex-direction:column}.nav a{display:none}.tree{font-size:18px}.music{bottom:12px;right:12px}.letter{padding:27px 22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="intro">
+ <div class="intro-box">
+  <div class="intro-tag">CLASS PROJECT // CHRISTMAS EDITION</div>
+  <div class="intro-tree">🎄</div>
+  <h1>Mamy dla Pani<br><span class="gold">coś wyjątkowego...</span></h1>
+  <p>Przygotowaliśmy mały program. Jego jedynym zadaniem jest przekazać coś, czego nie da się zapisać w żadnym języku programowania — naszą wdzięczność.</p>
+  <button class="btn" id="start">Uruchom świąteczną niespodziankę <span>→</span></button>
+  <p class="mono" style="font-size:11px;margin-top:20px">Press to run · v.2026.12</p>
+ </div>
+</div>
+<header><div class="wrap nav"><span class="brand">✦ Christmas.exe</span><a href="#final">Od całej klasy, z wdzięcznością ♥</a></div></header>
+<main>
+<section class="hero"><div class="orb"></div><div class="wrap hero-grid">
+ <div><div class="eyebrow">A little code · A lot of heart</div><h1>Święta pełne<br><span class="gold">wdzięczności.</span></h1><p>Ten projekt powstał z wyjątkowej mieszanki: odrobiny kodu, dużej ilości świątecznego klimatu i jeszcze większej ilości wdzięczności. Dla naszej wychowawczyni — osoby, która uczy nas nie tylko programowania, ale też wiary we własne możliwości.</p><div class="hero-actions"><a class="btn" href="#wishes">Odkryj życzenia <span>↓</span></a><a class="btn ghost" href="#thanks">Zobacz podziękowania</a></div></div>
+ <div class="code-art"><div class="dots"><i></i><i></i><i></i><span class="mono" style="margin-left:auto;color:#6f8976;font-size:11px">christmas.py</span></div><pre><span class="com"># wyjątkowy program dla wyjątkowej osoby</span>
+<span class="kw">def</span> <span style="color:#9ac99c">wesolych_swiat</span>():
+    nauczycielka = <span class="str">"Najlepsza wychowawczyni"</span>
+    cierpliwosc = <span class="kw">float</span>(<span class="str">"inf"</span>)
+    wsparcie = <span class="kw">True</span>
+    wdziecznosc_klasy = <span class="str">"100%"</span>
+
+    <span class="kw">return</span> <span class="str">"Wesołych Świąt!"</span>
+
+<span class="kw">print</span>(wesolych_swiat()) <span class="gold">♥</span></pre></div>
+</div></section>
+<section id="boot"><div class="wrap"><div class="section-head reveal"><div class="eyebrow">01 / System start</div><h2>Uruchamiamy <span class="gold">wdzięczność.</span></h2><p>Każdy dobry prezent wymaga chwili, żeby się uruchomić. Ten program został napisany z myślą o Pani.</p></div>
+<div class="terminal reveal"><div class="term-head"><span>● class_app / terminal</span><span>UTF-8 · READY</span></div><div class="term-body" id="boot-lines"><div class="term-line">$ ./ChristmasSurprise.exe</div><div class="term-line"><span class="cursor"></span></div></div></div></div></section>
+<section class="code-section" id="code"><div class="wrap"><div class="section-head reveal"><div class="eyebrow">02 / Source code</div><h2>Trochę kodu.<br><span class="gold">Całe mnóstwo serca.</span></h2><p>Gdyby wdzięczność dało się zaprogramować, wyglądałaby mniej więcej tak:</p></div>
+<div class="code-window reveal"><div class="term-head"><span>christmas_wishes.py</span><span>Python 3.12</span></div><div class="code-content"><span class="line"><span class="ln">01</span><span class="purple">def</span> <span class="blue">wesolych_swiat</span>():</span><span class="line"><span class="ln">02</span>    nauczycielka = <span class="pink">"Najlepsza wychowawczyni"</span></span><span class="line"><span class="ln">03</span>    cierpliwosc = <span class="blue">float</span>(<span class="pink">"inf"</span>)</span><span class="line"><span class="ln">04</span>    wsparcie = <span class="purple">True</span></span><span class="line"><span class="ln">05</span>    wdziecznosc_klasy = <span class="pink">"100%"</span></span><span class="line"><span class="ln">06</span></span><span class="line"><span class="ln">07</span>    <span class="purple">return</span> <span class="pink">"Wesołych Świąt i Szczęśliwego Nowego Roku!"</span></span><span class="line"><span class="ln">08</span></span><span class="line"><span class="ln">09</span><span class="blue">print</span>(wesolych_swiat()) <span class="yellow"># ♥</span></span></div><div class="code-result">✓ Program wykonany pomyślnie. Uśmiech wychowawczyni: wymagany ❤️</div></div></div></section>
+<section id="wishes"><div class="wrap"><div class="section-head reveal"><div class="eyebrow">03 / A heartfelt message</div><h2>Życzenia prosto <span class="gold">z serca.</span></h2><p>W tym miejscu kończy się kod, a zaczynają słowa, które naprawdę chcemy Pani przekazać.</p></div>
+<div class="letter reveal"><div class="eyebrow">Christmas letter · from your class</div><h2>Dla Najlepszej Wychowawczyni ❤️</h2>
+<p>Z okazji Świąt Bożego Narodzenia chcemy życzyć Pani wszystkiego, co najpiękniejsze.</p>
+<p>Dużo zdrowia, szczęścia, spokoju, uśmiechu i chwil, w których będzie mogła Pani zapomnieć o szkolnych obowiązkach i po prostu odpocząć.</p>
+<p>Dziękujemy za Pani cierpliwość, wyrozumiałość, wsparcie i za to, że każdego dnia stara się Pani prowadzić nas przez szkolne wyzwania.</p>
+<p>Dziękujemy, że uczy nas Pani nie tylko informatyki i programowania, ale także wytrwałości, odpowiedzialności i tego, że nawet jeśli coś nie działa za pierwszym razem, warto próbować dalej.</p>
+<p>Życzymy Pani, aby każda chwila tych Świąt była pełna ciepła, radości i miłości, a Nowy Rok przyniósł same sukcesy, spełnione marzenia i jak najmniej problemów — zarówno w życiu, jak i w kodzie.</p>
+<p>Niech każdy dzień będzie lepszy od poprzedniego, wszystkie błędy znikają szybciej niż szkolne zadania, a uśmiech nigdy nie opuszcza Pani twarzy.</p>
+<p style="font-size:1.2rem;color:#7d263a;font-weight:700">Wesołych Świąt i Szczęśliwego Nowego Roku!</p><div class="sign">Z wdzięcznością i najlepszymi życzeniami — cała klasa ❤️</div></div></div></section>
+<section id="special"><div class="wrap"><div class="letter reveal" style="background:linear-gradient(135deg,#102d20,#071b16);color:var(--cream);border:1px solid var(--line);box-shadow:0 25px 80px #0005;text-align:center">
+<div class="eyebrow">A special note · just for you</div><h2 style="color:var(--cream);font-size:clamp(2.2rem,5vw,3.8rem)">Dla wychowawczyni, która zasługuje na <span class="gold">więcej niż zwykłe życzenia.</span></h2>
+<p style="color:var(--muted)">Dla osoby, która uczy, wspiera, rozumie i sprawia, że nawet najtrudniejszy kod można kiedyś napisać.</p>
+<p style="color:var(--muted)">Dla osoby, która każdego dnia wkłada serce w to, co robi.</p>
+<p style="color:var(--gold);font-family:'Playfair Display',serif;font-size:1.5rem">Dla naszej najlepszej Pani ❤️</p></div></div></section>
+<section id="thanks"><div class="wrap"><div class="section-head reveal"><div class="eyebrow">04 / Thank you, teacher</div><h2>Za co chcemy Pani <span class="gold">podziękować?</span></h2><p>Nie wszystko da się zamknąć w jednej linijce kodu. Ale spróbowaliśmy.</p></div>
+<div class="cards">
+<div class="thanks-card reveal"><div class="card-icon">01 // patience</div><p>Za cierpliwość, nawet gdy nasz kod ma więcej błędów niż linijek.</p><small>try: again_and_again()</small></div>
+<div class="thanks-card reveal"><div class="card-icon">02 // support</div><p>Za wsparcie i dobre słowo, które często znaczy więcej, niż się wydaje.</p><small>if student_needs_help: be_there()</small></div>
+<div class="thanks-card reveal"><div class="card-icon">03 // kindness</div><p>Za wyrozumiałość i za to, że zawsze stara się nam Pani pomóc.</p><small>kindness = True</small></div>
+<div class="thanks-card reveal"><div class="card-icon">04 // memories</div><p>Za wszystkie chwile, które razem przeżyliśmy — te poważne i te zabawne.</p><small>memories.save()</small></div>
+<div class="thanks-card reveal"><div class="card-icon">05 // knowledge</div><p>Za wiedzę, którą nam Pani przekazuje, i za otwieranie przed nami nowych możliwości.</p><small>knowledge += experience</small></div>
+<div class="thanks-card reveal"><div class="card-icon">06 // inspiration</div><p>Za to, że uczy nas Pani nie tylko programowania, ale też tego, że warto się rozwijać.</p><small>future.inspire()</small></div>
+</div></div></section>
+<section id="tree"><div class="wrap tree-area"><div class="tree reveal"><span class="star">★</span>
+<span>        /\\</span>
+<span>       /<span class="orn">♥</span>\\</span>
+<span>      /{ }\\</span>
+<span>     /<span class="orn">✦</span> * <span class="orn">✦</span>\\</span>
+<span>    / <span class="gold">0101</span> \\</span>
+<span>   /{code}  \\</span>
+<span>  /<span class="orn">♥</span>  <span class="gold">*</span>  <span class="orn">♥</span>\\</span>
+<span> /__________\\</span>
+<span>     |  |</span>
+<span>  [Merry.exe]</span></div><div class="reveal"><div class="eyebrow">05 / Built with appreciation</div><div class="tree-quote">„Nawet najlepszy program potrzebuje wyjątkowej osoby, która go napisze.”</div><p>Dziękujemy, że jest Pani właśnie taką osobą.</p><small class="mono gold">#ChristmasTree #Python #ThankYouTeacher</small></div></div></section>
+<section class="final" id="final"><div class="wrap reveal"><div class="eyebrow">06 / Final output</div><div style="font-size:55px;margin:25px">✦ 🎄 ✦</div><h2>Dziękujemy, że jest Pani naszą <span class="gold">wychowawczynią</span> ❤️</h2><p>Wesołych Świąt i szczęśliwego Nowego Roku życzy cała klasa!</p><div class="final-term"><div>> Najlepsza_Wychowawczyni.exe</div><div>Status: <span class="gold">Successfully running</span></div><div>Christmas wishes: <span class="gold">Delivered</span></div><div>Class appreciation: <span class="gold">Infinite</span></div><div class="error">Error 404: Brak lepszej wychowawczyni</div><div>> <span class="cursor"></span></div></div><p class="mono" style="font-size:12px;margin-top:35px;color:var(--gold)">Kod napisany przez klasę, skompilowany z wdzięczności, uruchomiony z uśmiechem.</p></div></section>
+</main>
+<footer><div class="wrap footer-row"><span>Made with ♥ and a little Python spirit</span><span>Christmas Surprise · 2026</span></div></footer>
+<button class="music" id="music" aria-label="Włącz lub wyłącz świąteczną melodię">♫ Muzyka: wyłączona</button>
+<script>
+const intro=document.getElementById('intro'),start=document.getElementById('start'),lines=document.getElementById('boot-lines');
+start.addEventListener('click',()=>{start.disabled=true;start.innerHTML='Uruchamianie programu... <span>⌁</span>';setTimeout(()=>intro.classList.add('hide'),450);});
+const bootMessages=['Initializing Christmas Surprise...','Loading Class Appreciation...','Compiling Christmas Wishes...','Adding Happiness.exe...','Compilation successful: 100%','> Program gotowy. Miłego odkrywania! ♥'];
+let bootStarted=false;
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');if(e.target.closest('#boot')&&!bootStarted){bootStarted=true;let i=0;const next=()=>{if(i<bootMessages.length){let d=document.createElement('div');d.className='term-line '+(i===5?'ok':'');d.textContent=(i<5?'[  OK  ] ':'')+bootMessages[i++];lines.insertBefore(d,lines.lastElementChild);setTimeout(next,650)}};setTimeout(next,350)}observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+// Lightweight canvas snowfall
+const canvas=document.getElementById('snow'),ctx=canvas.getContext('2d');let flakes=[];
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight;flakes=Array.from({length:Math.min(90,Math.floor(innerWidth/13))},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2+0.5,s:Math.random()*0.8+0.3,w:Math.random()*0.6-0.3}))}
+function snow(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='rgba(255,248,233,.7)';flakes.forEach(f=>{ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s;f.x+=f.w;if(f.y>canvas.height){f.y=-4;f.x=Math.random()*canvas.width}if(f.x<0)f.x=canvas.width;if(f.x>canvas.width)f.x=0});requestAnimationFrame(snow)}resize();snow();addEventListener('resize',resize);
+// Music toggle: synthesized soft holiday-like ambient notes, no external audio file required.
+let audio=null,playing=false,timer=null;const musicBtn=document.getElementById('music');
+function playTone(){if(!audio||!playing)return;const notes=[659.25,783.99,987.77,783.99,698.46,880,1046.5,880];let n=0;timer=setInterval(()=>{if(!playing)return;let o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=notes[n++%notes.length];g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.035,audio.currentTime+.04);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.6);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.62)},650)}
+musicBtn.addEventListener('click',()=>{if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();playing=!playing;if(playing){audio.resume();playTone();musicBtn.textContent='♫ Muzyka: włączona'}else{clearInterval(timer);musicBtn.textContent='♫ Muzyka: wyłączona'}});
+// Tiny coding easter egg
+document.addEventListener('keydown',e=>{if(e.key==='`'){alert('>>> import wdziecznosc\\n>>> wdziecznosc.klasy = \"∞\"\\n>>> print(\"Dziękujemy, Pani!\") ♥')}})
+</script>
+</body>
+</html>
